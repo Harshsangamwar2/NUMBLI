@@ -1,0 +1,17 @@
+{
+  "name": "NUMBLI — Daily Brain Training",
+  "short_name": "NUMBLI",
+  "description": "Competitive daily learning for Math, Physics, CS, Programming & Quantitative Finance.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050408",
+  "theme_color": "#9333ea",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
