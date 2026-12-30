@@ -1,4 +1,4 @@
-import type { Difficulty, League, NotificationSlot, SubjectMeta, SubjectSlug } from './types';
+import type { Difficulty, League, NotificationSlot, SubjectMeta, SubjectSlug } from './types.js';
 
 export const SUBJECTS: SubjectMeta[] = [
   {

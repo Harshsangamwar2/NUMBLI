@@ -1,10 +1,10 @@
 import crypto from 'node:crypto';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getSql, isDbConfigured } from '../lib/server/db';
-import { getSessionFromReq, handlePreflight, requireUser, signToken, verifyToken } from '../lib/server/auth';
-import { buildVerifiedQuestion, generateSessionQuestions, gradeVerifiedAnswer, stripAnswer } from '../shared/questionEngine';
-import { awardXpAndUpdateStreak } from '../lib/server/gamification';
-import type { Difficulty, LeaderboardEntry, SubjectSlug } from '../shared/types';
+import { getSql, isDbConfigured } from '../lib/server/db.js';
+import { getSessionFromReq, handlePreflight, requireUser, signToken, verifyToken } from '../lib/server/auth.js';
+import { buildVerifiedQuestion, generateSessionQuestions, gradeVerifiedAnswer, stripAnswer } from '../shared/questionEngine.js';
+import { awardXpAndUpdateStreak } from '../lib/server/gamification.js';
+import type { Difficulty, LeaderboardEntry, SubjectSlug } from '../shared/types.js';
 
 interface BlitzTokenPayload {
   userId: string;

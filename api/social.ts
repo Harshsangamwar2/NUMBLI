@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getSql } from '../lib/server/db';
-import { handlePreflight, requireUser } from '../lib/server/auth';
-import { unlockAchievementDirect } from '../lib/server/gamification';
-import type { FriendItem } from '../shared/types';
+import { getSql } from '../lib/server/db.js';
+import { handlePreflight, requireUser } from '../lib/server/auth.js';
+import { unlockAchievementDirect } from '../lib/server/gamification.js';
+import type { FriendItem } from '../shared/types.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (handlePreflight(req, res)) return;

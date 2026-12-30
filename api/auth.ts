@@ -1,13 +1,13 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getSql, isDbConfigured } from '../lib/server/db';
+import { getSql, isDbConfigured } from '../lib/server/db.js';
 import {
   clearSessionCookie,
   getSessionFromReq,
   handlePreflight,
   setSessionCookie,
   verifyGoogleIdToken,
-} from '../lib/server/auth';
-import type { UserSummary } from '../shared/types';
+} from '../lib/server/auth.js';
+import type { UserSummary } from '../shared/types.js';
 
 async function loadUserSummary(userId: string): Promise<UserSummary | null> {
   const sql = getSql();

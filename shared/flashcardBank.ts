@@ -1,4 +1,4 @@
-import type { Difficulty, SubjectSlug } from './types';
+import type { Difficulty, SubjectSlug } from './types.js';
 
 export interface FlashcardSeed {
   id: string;

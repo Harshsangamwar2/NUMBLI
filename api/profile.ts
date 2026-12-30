@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getSql, localDateInTz } from '../lib/server/db';
-import { handlePreflight, requireUser } from '../lib/server/auth';
-import { ACHIEVEMENTS_SEED, DAILY_MISSIONS_SEED, SUBJECTS } from '../shared/constants';
-import type { DashboardData, SubjectSlug } from '../shared/types';
+import { getSql, localDateInTz } from '../lib/server/db.js';
+import { handlePreflight, requireUser } from '../lib/server/auth.js';
+import { ACHIEVEMENTS_SEED, DAILY_MISSIONS_SEED, SUBJECTS } from '../shared/constants.js';
+import type { DashboardData, SubjectSlug } from '../shared/types.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (handlePreflight(req, res)) return;

@@ -1,5 +1,5 @@
-import type { Difficulty, QuestionFormat, QuestionPayload, SubjectSlug, VerifiedQuestion } from './types';
-import { DIFFICULTY_XP } from './constants';
+import type { Difficulty, QuestionFormat, QuestionPayload, SubjectSlug, VerifiedQuestion } from './types.js';
+import { DIFFICULTY_XP } from './constants.js';
 
 // Deterministic Mulberry32 PRNG so server & client derive identical verified questions from a question ID!
 function hashString(str: string): number {

@@ -1,10 +1,10 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getSql, isDbConfigured } from '../lib/server/db';
-import { getSessionFromReq, handlePreflight, requireUser } from '../lib/server/auth';
-import { FLASHCARD_SEED } from '../shared/flashcardBank';
-import { updateSm2 } from '../shared/sm2';
-import { awardXpAndUpdateStreak, unlockAchievementDirect } from '../lib/server/gamification';
-import type { FlashcardItem } from '../shared/types';
+import { getSql, isDbConfigured } from '../lib/server/db.js';
+import { getSessionFromReq, handlePreflight, requireUser } from '../lib/server/auth.js';
+import { FLASHCARD_SEED } from '../shared/flashcardBank.js';
+import { updateSm2 } from '../shared/sm2.js';
+import { awardXpAndUpdateStreak, unlockAchievementDirect } from '../lib/server/gamification.js';
+import type { FlashcardItem } from '../shared/types.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (handlePreflight(req, res)) return;

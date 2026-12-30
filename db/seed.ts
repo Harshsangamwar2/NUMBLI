@@ -1,9 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { neon } from '@neondatabase/serverless';
-import { ACHIEVEMENTS_SEED, DAILY_MISSIONS_SEED, SUBJECTS } from '../shared/constants';
-import { FLASHCARD_SEED } from '../shared/flashcardBank';
-import { generateSessionQuestions } from '../shared/questionEngine';
+import { ACHIEVEMENTS_SEED, DAILY_MISSIONS_SEED, SUBJECTS } from '../shared/constants.js';
+import { FLASHCARD_SEED } from '../shared/flashcardBank.js';
+import { generateSessionQuestions } from '../shared/questionEngine.js';
 
 async function main() {
   const url = process.env.DATABASE_URL;

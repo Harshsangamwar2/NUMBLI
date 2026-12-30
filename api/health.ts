@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getSql, isDbConfigured } from '../lib/server/db';
-import { handlePreflight } from '../lib/server/auth';
-import { isFcmServerConfigured } from '../lib/server/fcm';
+import { getSql, isDbConfigured } from '../lib/server/db.js';
+import { handlePreflight } from '../lib/server/auth.js';
+import { isFcmServerConfigured } from '../lib/server/fcm.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (handlePreflight(req, res)) return;

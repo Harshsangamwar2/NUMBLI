@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getSql, isDbConfigured } from '../lib/server/db';
-import { handlePreflight, requireUser } from '../lib/server/auth';
-import { isFcmServerConfigured, sendFcmPush } from '../lib/server/fcm';
-import { dispatchDueNotifications } from '../lib/server/scheduler';
-import { DEFAULT_IST_SLOTS } from '../shared/constants';
+import { getSql, isDbConfigured } from '../lib/server/db.js';
+import { handlePreflight, requireUser } from '../lib/server/auth.js';
+import { isFcmServerConfigured, sendFcmPush } from '../lib/server/fcm.js';
+import { dispatchDueNotifications } from '../lib/server/scheduler.js';
+import { DEFAULT_IST_SLOTS } from '../shared/constants.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (handlePreflight(req, res)) return;

@@ -1,7 +1,7 @@
-import { DEFAULT_IST_SLOTS } from '../../shared/constants';
-import { getSql, localDateInTz, localTimeInTz } from './db';
-import { isFcmServerConfigured, sendFcmPush } from './fcm';
-import type { NotificationPrefs } from '../../shared/types';
+import { DEFAULT_IST_SLOTS } from '../../shared/constants.js';
+import { getSql, localDateInTz, localTimeInTz } from './db.js';
+import { isFcmServerConfigured, sendFcmPush } from './fcm.js';
+import type { NotificationPrefs } from '../../shared/types.js';
 
 function toMinutes(hhmm: string): number {
   const [h, m] = (hhmm || '00:00').split(':').map(Number);

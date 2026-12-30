@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getSql, isDbConfigured } from '../lib/server/db';
-import { checkRateLimit, getSessionFromReq, handlePreflight, requireUser } from '../lib/server/auth';
-import { buildVerifiedQuestion, generateSessionQuestions, gradeVerifiedAnswer, stripAnswer } from '../shared/questionEngine';
-import { awardXpAndUpdateStreak, unlockAchievementDirect } from '../lib/server/gamification';
-import type { Difficulty, SubjectSlug } from '../shared/types';
+import { getSql, isDbConfigured } from '../lib/server/db.js';
+import { checkRateLimit, getSessionFromReq, handlePreflight, requireUser } from '../lib/server/auth.js';
+import { buildVerifiedQuestion, generateSessionQuestions, gradeVerifiedAnswer, stripAnswer } from '../shared/questionEngine.js';
+import { awardXpAndUpdateStreak, unlockAchievementDirect } from '../lib/server/gamification.js';
+import type { Difficulty, SubjectSlug } from '../shared/types.js';
 
 const VALID_SUBJECTS = new Set(['math', 'physics', 'cs', 'programming', 'quant', 'all']);
 const VALID_DIFFS = new Set(['easy', 'medium', 'hard']);

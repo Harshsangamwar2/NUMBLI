@@ -1,5 +1,5 @@
-import { computeLeague, ACHIEVEMENTS_SEED, DAILY_MISSIONS_SEED } from '../../shared/constants';
-import { getSql, localDateInTz } from './db';
+import { computeLeague, ACHIEVEMENTS_SEED, DAILY_MISSIONS_SEED } from '../../shared/constants.js';
+import { getSql, localDateInTz } from './db.js';
 
 export async function awardXpAndUpdateStreak(params: {
   userId: string;
