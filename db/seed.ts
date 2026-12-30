@@ -69,11 +69,18 @@ async function main() {
     `;
   }
 
-  console.log('4/4 Seeding initial curated verified question bank...');
+  console.log('4/4 Replacing starter bank with audited 40% Easy / 35% Medium / 25% Hard distribution...');
+  await sql`DELETE FROM questions WHERE source = 'verified_seed'`;
   let count = 0;
   for (const s of SUBJECTS) {
-    for (const diff of ['easy', 'medium', 'hard'] as const) {
-      const qs = generateSessionQuestions(s.slug, diff, 12, `seed-${s.slug}-${diff}`, true);
+    // 20 questions per subject: 8 Easy (40%), 7 Medium (35%), 5 Hard (25%)
+    const plan: [difficulty: 'easy' | 'medium' | 'hard', qty: number][] = [
+      ['easy', 8],
+      ['medium', 7],
+      ['hard', 5],
+    ];
+    for (const [diff, qty] of plan) {
+      const qs = generateSessionQuestions(s.slug, diff, qty, `seed-v2-${s.slug}-${diff}`, true);
       for (const q of qs) {
         const topicSlug = q.topic.toLowerCase().replace(/[^a-z0-9]+/g, '-');
         const topicRows = await sql`
@@ -104,7 +111,7 @@ async function main() {
       }
     }
   }
-  console.log(`Done! Seeded ${SUBJECTS.length} subjects, ${FLASHCARD_SEED.length} flashcards, and ${count} verified starter questions (plus procedural scaling to 1,000+/difficulty).`);
+  console.log(`Done! Seeded ${SUBJECTS.length} subjects, ${FLASHCARD_SEED.length} flashcards, and ${count} audited questions (40% Easy / 35% Medium / 25% Hard).`);
 }
 
 main().catch((err) => {

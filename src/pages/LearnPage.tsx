@@ -20,7 +20,7 @@ export function LearnPage({
   onOpenFlashcards: () => void;
 }) {
   const [subject, setSubject] = useState<SubjectSlug>(initialSubject);
-  const [difficulty, setDifficulty] = useState<Difficulty>('easy');
+  const [difficulty, setDifficulty] = useState<Difficulty | 'mixed'>('easy');
   const [sessionCount, setSessionCount] = useState(6);
 
   const [sessionId, setSessionId] = useState<string | null>(null);
@@ -214,8 +214,8 @@ export function LearnPage({
         <div className="n-card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="space-y-2">
             <div className="text-xs uppercase tracking-wider n-muted font-semibold">Difficulty</div>
-            <div className="flex gap-2">
-              {(['easy', 'medium', 'hard'] as Difficulty[]).map((d) => (
+            <div className="flex flex-wrap gap-2">
+              {(['easy', 'medium', 'hard', 'mixed'] as (Difficulty | 'mixed')[]).map((d) => (
                 <button
                   key={d}
                   onClick={() => setDifficulty(d)}
@@ -225,7 +225,7 @@ export function LearnPage({
                       : 'bg-white/[0.05] n-muted hover:text-white border border-purple-500/15'
                   }`}
                 >
-                  {d}
+                  {d === 'mixed' ? 'Mixed' : d}
                 </button>
               ))}
             </div>

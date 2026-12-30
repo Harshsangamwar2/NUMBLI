@@ -6,7 +6,7 @@ import { awardXpAndUpdateStreak, unlockAchievementDirect } from '../lib/server/g
 import type { Difficulty, SubjectSlug } from '../shared/types.js';
 
 const VALID_SUBJECTS = new Set(['math', 'physics', 'cs', 'programming', 'quant', 'all']);
-const VALID_DIFFS = new Set(['easy', 'medium', 'hard']);
+const VALID_DIFFS = new Set(['easy', 'medium', 'hard', 'mixed']);
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (handlePreflight(req, res)) return;
@@ -21,7 +21,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(400).json({ error: 'INVALID_PARAMS' });
     }
     const subject = rawSubject as SubjectSlug | 'all';
-    const difficulty = rawDiff as Difficulty;
+    const difficulty = rawDiff as Difficulty | 'mixed';
+    const dbDiff: Difficulty = difficulty === 'mixed' ? 'medium' : difficulty;
     const seedPrefix = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
     const questions = generateSessionQuestions(subject, difficulty, count, seedPrefix, true).map(stripAnswer);
 
@@ -32,7 +33,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         const sql = getSql();
         const rows = await sql`
           INSERT INTO learning_sessions (user_id, subject_slug, difficulty, mode, question_count)
-          VALUES (${session.userId}, ${subject}, ${difficulty}, 'practice', ${questions.length})
+          VALUES (${session.userId}, ${subject}, ${dbDiff}, 'practice', ${questions.length})
           RETURNING id
         `;
         sessionId = String(rows[0]?.id);
